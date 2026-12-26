@@ -138,6 +138,14 @@ dialog img{width:44px;height:44px;object-fit:contain;display:block;cursor:pointe
         <option value="medium" selected>Vừa – trộn chẵn lẻ</option>
         <option value="hard">Khó – tiền lẻ 500đ</option>
       </select>
+      <select id="count" aria-label="Số món trong đơn">
+        <option value="">Số món: theo cấp độ</option>
+        <option value="1-1">1 món</option>
+        <option value="2-3">2–3 món</option>
+        <option value="4-5">4–5 món</option>
+        <option value="6-8">6–8 món</option>
+        <option value="9-12">9–12 món</option>
+      </select>
       <label title="Trả lời xong tự qua đơn mới"><input type="checkbox" id="auto"> ⚡ Luyện liên tục</label>
       <label><input type="checkbox" id="sound" checked> 🔊 Âm thanh</label>
       <input type="search" id="search" placeholder="Tìm sản phẩm..." aria-label="Tìm sản phẩm">
@@ -406,7 +414,8 @@ function randomOrder(){
   const level = $("level").value;
   // thử lại đến khi đúng kiểu; danh sách không có giá phù hợp thì lấy đơn cuối
   for (let i=0;i<300;i++){
-    lines = randomLines(LEVELS[level]);
+    const chosen = $("count").value;
+    lines = randomLines(chosen ? {...LEVELS[level], items:chosen.split("-").map(Number)} : LEVELS[level]);
     if (fitsLevel[level](lines.reduce((s,l) => s + l.p.price*l.qty, 0))) break;
   }
   startOrder();
@@ -770,6 +779,8 @@ $("reset").onclick = () => {
 };
 
 $("level").value = load("tt_level","medium");
+$("count").value = load("tt_count","");
+$("count").onchange = () => { save("tt_count", $("count").value); randomOrder(); };
 $("auto").checked = load("tt_auto",false);
 $("sound").checked = load("tt_sound",true);
 $("auto").onchange = () => {
