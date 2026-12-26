@@ -145,6 +145,7 @@ dialog img{width:44px;height:44px;object-fit:contain;display:block;cursor:pointe
     </div>
     <div id="cats"></div>
     <div id="grid"></div>
+    <div class="credit">Ảnh: Open Food Facts và Wikimedia Commons, <a href="CREDITS.md" target="_blank">xem nguồn từng ảnh</a>. Cần có mạng để tải ảnh. Giá chỉ để tham khảo.</div>
   </section>
 
   <div id="split" role="separator" aria-orientation="vertical" aria-label="Kéo để chỉnh độ rộng" title="Kéo để chỉnh độ rộng, bấm đúp để về mặc định" tabindex="0"></div>
@@ -202,8 +203,78 @@ dialog img{width:44px;height:44px;object-fit:contain;display:block;cursor:pointe
 </dialog>
 
 <script>
-// [tên, giá, nhóm, link ảnh]
-const CATALOG = [["Nước suối Aquafina 500ml", 7000, "", ""], ["Coca-Cola lon", 11000, "", ""], ["Pepsi chai 390ml", 10000, "", ""], ["Sting dâu", 12000, "", ""], ["Red Bull", 15000, "", ""], ["Trà xanh Không Độ", 12000, "", ""], ["Trà ô long Tea+", 13000, "", ""], ["C2 chanh", 9000, "", ""], ["Sữa tươi Vinamilk 180ml", 9500, "", ""], ["Cà phê sữa đá", 18000, "", ""], ["Trà sữa ly lớn", 25000, "", ""], ["Đá xay socola", 29000, "", ""], ["Mì ly Modern", 12500, "", ""], ["Mì ly trộn trứng", 25000, "", ""], ["Xúc xích nướng", 15000, "", ""], ["Bánh bao trứng muối", 22000, "", ""], ["Cơm nắm cá ngừ", 17000, "", ""], ["Sandwich gà", 24000, "", ""], ["Cá viên chiên", 20000, "", ""], ["Bánh mì que", 10000, "", ""], ["Snack Oishi", 6500, "", ""], ["Snack Lay's", 14000, "", ""], ["Bánh Chocopie (2 cái)", 11500, "", ""], ["Kẹo Alpenliebe", 8500, "", ""], ["Kẹo cao su Doublemint", 5500, "", ""], ["Kem Merino", 16000, "", ""], ["Sữa chua uống", 8000, "", ""], ["Khăn giấy", 3500, "", ""], ["Khẩu trang y tế", 4000, "", ""], ["Bàn chải đánh răng", 27000, "", ""]];
+// [tên, giá, nhóm, link ảnh online]
+const CATALOG = [
+  ["Nước suối Aquafina 500ml", 7000, "Nước", "https://images.openfoodfacts.org/images/products/006/900/006/1015/front_fr.10.400.jpg"],
+  ["Coca-Cola lon", 11000, "Nước", "https://images.openfoodfacts.org/images/products/890/176/401/1252/front_en.5.400.jpg"],
+  ["Pepsi chai 390ml", 10000, "Nước", "https://images.openfoodfacts.org/images/products/529/004/700/4023/front_en.3.400.jpg"],
+  ["7Up lon", 10500, "Nước", "https://images.openfoodfacts.org/images/products/890/208/030/5025/front_en.5.400.jpg"],
+  ["Fanta cam", 10500, "Nước", "https://images.openfoodfacts.org/images/products/890/176/402/1251/front_en.16.400.jpg"],
+  ["Sprite lon", 10500, "Nước", "https://images.openfoodfacts.org/images/products/04915205/front_en.4.400.jpg"],
+  ["Mirinda cam", 10000, "Nước", "https://images.openfoodfacts.org/images/products/890/208/020/4052/front_en.26.400.jpg"],
+  ["Sting dâu", 12000, "Nước", "https://images.openfoodfacts.org/images/products/480/392/503/3551/front_en.19.400.jpg"],
+  ["Red Bull", 15000, "Nước", "https://images.openfoodfacts.org/images/products/90162909/front_en.122.400.jpg"],
+  ["Monster Energy", 32000, "Nước", "https://images.openfoodfacts.org/images/products/506/033/563/2302/front_fr.108.400.jpg"],
+  ["Trà ô long Tea+", 13000, "Nước", "https://images.openfoodfacts.org/images/products/893/458/887/0118/front_en.3.400.jpg"],
+  ["Revive muối khoáng", 11500, "Nước", "https://images.openfoodfacts.org/images/products/955/640/406/2157/front_en.3.400.jpg"],
+  ["Pocari Sweat 500ml", 16000, "Nước", "https://images.openfoodfacts.org/images/products/899/703/560/0027/front_en.47.400.jpg"],
+  ["Number One", 12000, "Nước", "https://images.openfoodfacts.org/images/products/600/126/034/2033/front_en.7.400.jpg"],
+  ["Nước cam Twister", 12500, "Nước", "https://images.openfoodfacts.org/images/products/780/360/505/1148/front_en.4.400.jpg"],
+  ["Trà xanh Không Độ", 12000, "Nước", ""],
+  ["C2 chanh", 9000, "Nước", ""],
+  ["Bia Heineken lon", 20000, "Bia", "https://images.openfoodfacts.org/images/products/503/576/606/2752/front_en.16.400.jpg"],
+  ["Bia Tiger lon", 18000, "Bia", "https://images.openfoodfacts.org/images/products/955/602/701/0047/front_fr.3.400.jpg"],
+  ["Bia 333", 13500, "Bia", "https://images.openfoodfacts.org/images/products/893/501/242/3337/front_fr.3.400.jpg"],
+  ["Sữa tươi Vinamilk 180ml", 9500, "Sữa", "https://images.openfoodfacts.org/images/products/893/467/310/0458/front_en.4.400.jpg"],
+  ["Sữa TH True Milk", 10500, "Sữa", "https://images.openfoodfacts.org/images/products/893/521/740/0027/front_en.3.400.jpg"],
+  ["Milo hộp 180ml", 9000, "Sữa", "https://images.openfoodfacts.org/images/products/600/106/837/1204/front_en.4.400.jpg"],
+  ["Yakult (lốc 5)", 27500, "Sữa", "https://images.openfoodfacts.org/images/products/871/310/801/0834/front_en.3.400.jpg"],
+  ["Sữa chua uống", 8000, "Sữa", "https://images.openfoodfacts.org/images/products/893/467/330/1060/front_en.4.400.jpg"],
+  ["Sữa đậu nành Fami", 6500, "Sữa", "https://images.openfoodfacts.org/images/products/893/461/403/0349/front_en.6.400.jpg"],
+  ["Sữa Cô Gái Hà Lan", 9500, "Sữa", "https://images.openfoodfacts.org/images/products/955/616/602/0440/front_ms.6.400.jpg"],
+  ["Mì Hảo Hảo tôm chua cay", 4500, "Mì", "https://images.openfoodfacts.org/images/products/893/456/310/7161/front_en.20.400.jpg"],
+  ["Mì Omachi", 8500, "Mì", "https://images.openfoodfacts.org/images/products/893/601/736/0559/front_en.3.400.jpg"],
+  ["Mì ly Nissin", 18000, "Mì", "https://images.openfoodfacts.org/images/products/007/066/203/8031/front_en.4.400.jpg"],
+  ["Mì cay Samyang", 25000, "Mì", "https://images.openfoodfacts.org/images/products/880/107/314/1780/front_en.53.400.jpg"],
+  ["Mì Shin Ramyun", 22000, "Mì", "https://images.openfoodfacts.org/images/products/880/104/301/4809/front_es.15.400.jpg"],
+  ["Phở gói Vifon", 9500, "Mì", "https://images.openfoodfacts.org/images/products/893/456/102/0004/front_en.7.400.jpg"],
+  ["Mì ly Modern", 12500, "Mì", ""],
+  ["Snack Oishi", 6500, "Bánh kẹo", "https://images.openfoodfacts.org/images/products/480/019/410/6900/front_en.4.400.jpg"],
+  ["Snack Lay's", 14000, "Bánh kẹo", "https://images.openfoodfacts.org/images/products/002/840/032/3826/front_en.17.400.jpg"],
+  ["Pringles", 38000, "Bánh kẹo", "https://images.openfoodfacts.org/images/products/505/399/010/7339/front_de.289.400.jpg"],
+  ["Snack Poca", 7000, "Bánh kẹo", "https://images.openfoodfacts.org/images/products/893/607/912/3307/front_en.3.400.jpg"],
+  ["Bánh Chocopie (2 cái)", 11500, "Bánh kẹo", "https://images.openfoodfacts.org/images/products/460/708/435/1378/front_ru.46.400.jpg"],
+  ["Bánh Oreo", 12000, "Bánh kẹo", "https://images.openfoodfacts.org/images/products/611/103/100/5576/front_en.6.400.jpg"],
+  ["KitKat", 13500, "Bánh kẹo", "https://images.openfoodfacts.org/images/products/629/400/353/2987/front_en.31.400.jpg"],
+  ["Snickers", 16000, "Bánh kẹo", "https://images.openfoodfacts.org/images/products/490/239/784/0602/front_en.21.400.jpg"],
+  ["Kẹo M&M's", 22000, "Bánh kẹo", "https://images.openfoodfacts.org/images/products/500/015/949/2737/front_fr.147.400.jpg"],
+  ["Kẹo Alpenliebe", 8500, "Bánh kẹo", "https://images.openfoodfacts.org/images/products/893/500/170/4188/front_en.3.400.jpg"],
+  ["Kẹo Mentos", 9000, "Bánh kẹo", "https://images.openfoodfacts.org/images/products/007/339/000/1971/front_en.5.400.jpg"],
+  ["Kẹo cao su Doublemint", 5500, "Bánh kẹo", "https://images.openfoodfacts.org/images/products/022/000/000/2006/front_en.3.400.jpg"],
+  ["Kẹo cao su Cool Air", 6000, "Bánh kẹo", "https://images.openfoodfacts.org/images/products/893/611/408/0022/front_en.3.400.jpg"],
+  ["Bánh quy Cosy", 24000, "Bánh kẹo", "https://images.openfoodfacts.org/images/products/893/468/011/3878/front_en.3.400.jpg"],
+  ["Bánh Custas", 32000, "Bánh kẹo", "https://images.openfoodfacts.org/images/products/893/603/602/7402/front_en.4.400.jpg"],
+  ["Socola Toblerone", 45000, "Bánh kẹo", "https://images.openfoodfacts.org/images/products/762/221/049/6225/front_de.76.400.jpg"],
+  ["Nước tương Maggi", 17500, "Thực phẩm", "https://images.openfoodfacts.org/images/products/893/480/402/6831/front_fr.23.400.jpg"],
+  ["Nước mắm", 38000, "Thực phẩm", "https://images.openfoodfacts.org/images/products/611/116/800/2325/front_fr.12.400.jpg"],
+  ["Cà phê G7 (hộp)", 52000, "Thực phẩm", "https://images.openfoodfacts.org/images/products/893/502/412/0330/front_de.25.400.jpg"],
+  ["Nescafé 3in1", 48000, "Thực phẩm", "https://images.openfoodfacts.org/images/products/844/529/125/9331/front_de.26.400.jpg"],
+  ["Tương ớt Chin-su", 14500, "Thực phẩm", "https://images.openfoodfacts.org/images/products/893/613/616/6261/front_en.8.400.jpg"],
+  ["Kem Merino", 16000, "Đồ nóng & lạnh", "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Chocolate_vanilla_ice_cream_bar.jpg/330px-Chocolate_vanilla_ice_cream_bar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"],
+  ["Xúc xích nướng", 15000, "Đồ nóng & lạnh", "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Grilled_Sausages_and_Corn_Sausages.jpg/330px-Grilled_Sausages_and_Corn_Sausages.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"],
+  ["Bánh bao trứng muối", 22000, "Đồ nóng & lạnh", "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Empanadilles_xineses_%281%29.jpg/330px-Empanadilles_xineses_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"],
+  ["Cơm nắm cá ngừ", 17000, "Đồ nóng & lạnh", "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Onigiri_002.jpg/330px-Onigiri_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"],
+  ["Bánh mì que", 10000, "Đồ nóng & lạnh", "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Baguette_mie.jpg/330px-Baguette_mie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"],
+  ["Cà phê sữa đá", 18000, "Đồ nóng & lạnh", "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Ca_Phe_Sua_Da.jpg/330px-Ca_Phe_Sua_Da.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"],
+  ["Mì ly trộn trứng", 25000, "Đồ nóng & lạnh", "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Indomie_Mie_Goreng_Iga_Penyet_2.JPG/330px-Indomie_Mie_Goreng_Iga_Penyet_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"],
+  ["Trà sữa ly lớn", 25000, "Đồ nóng & lạnh", ""],
+  ["Đá xay socola", 29000, "Đồ nóng & lạnh", ""],
+  ["Sandwich gà", 24000, "Đồ nóng & lạnh", ""],
+  ["Cá viên chiên", 20000, "Đồ nóng & lạnh", ""],
+  ["Khăn giấy", 3500, "Gia dụng", ""],
+  ["Khẩu trang y tế", 4000, "Gia dụng", ""],
+  ["Bàn chải đánh răng", 27000, "Gia dụng", ""]
+];
 const DEFAULTS = CATALOG.map(([name,price,cat,img]) => ({name,price,cat,img}));
 
 // Hình minh họa tự vẽ (SVG), chọn theo từ khóa trong tên món: [từ khóa, kiểu hình, màu]
