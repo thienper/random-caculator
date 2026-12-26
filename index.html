@@ -6,158 +6,160 @@
 <title>Luyện tính tiền thối - Thu ngân</title>
 <style>
 :root{
-  --red:#c8102e; --red-d:#9e0c24; --orange:#f26522;
+  --red:#c8102e; --orange:#f26522;
   --bg:#f3f4f6; --card:#fff; --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
   --ok:#15803d; --ok-bg:#ecfdf3; --bad:#b91c1c; --bad-bg:#fef2f2;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;height:100vh;display:flex;flex-direction:column}
 button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 16px;font-weight:600}
-button:hover{filter:brightness(.97)}
+button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;font-weight:600}
+button:hover{filter:brightness(.96)}
 .primary{background:var(--red);border-color:var(--red);color:#fff}
-header{background:var(--red);color:#fff;border-bottom:5px solid var(--orange)}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
-h1{font-size:20px}
-header small{display:block;opacity:.85;font-weight:400;font-size:13px}
-nav{display:flex;gap:6px}
-nav button{background:transparent;border-color:rgba(255,255,255,.4);color:#fff}
-nav button.active{background:#fff;color:var(--red)}
-main{padding:18px 0 40px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
-.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
-.stat{padding:12px 16px}
-.stat span{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
-.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
-.toolbar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:14px}
-.toolbar select{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff}
-.toolbar label{display:flex;align-items:center;gap:6px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-.card{padding:18px}
-.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:12px}
-table{width:100%;border-collapse:collapse}
-th,td{padding:9px 6px;text-align:left;border-bottom:1px solid var(--line)}
-th{font-size:12px;color:var(--muted);text-transform:uppercase}
-.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:12px;border-top:2px dashed #9ca3af}
-.total b{font-size:28px;color:var(--red)}
-.cash{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
-.cash b{font-size:32px;font-variant-numeric:tabular-nums}
-.notes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.note{min-width:92px;padding:11px 10px;border-radius:6px;text-align:center;font-weight:700;border:2px solid rgba(0,0,0,.18);outline:1px dashed rgba(255,255,255,.8);outline-offset:-6px}
-.field{margin-bottom:10px}
-.field label{display:block;font-weight:600;margin-bottom:4px}
-.field input{width:100%;padding:11px 14px;font-size:26px;text-align:right;border:2px solid var(--line);border-radius:10px;outline:none}
-.field input:focus{border-color:var(--orange)}
-.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
-.pad button{font-size:20px;padding:11px}
-.actions{display:flex;gap:8px}
-.actions button{flex:1;padding:13px}
-.result{margin-top:14px;padding:14px;border-radius:10px}
-.result.ok{background:var(--ok-bg);color:var(--ok)}
-.result.bad{background:var(--bad-bg);color:var(--bad)}
-.result h3{font-size:18px;margin-bottom:6px}
-.result p{color:var(--ink);margin-top:4px}
-.result .notes{margin:8px 0 0}
-.result .note{color:var(--ink);min-width:0}
 .hidden{display:none!important}
-td input{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:6px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.row input{padding:9px 12px;border:1px solid var(--line);border-radius:8px;flex:1;min-width:140px}
-.hint{color:var(--muted);font-size:13px;margin-top:10px}
-.scroll{overflow-x:auto}
-@media(max-width:800px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+
+header{background:var(--red);color:#fff;border-bottom:4px solid var(--orange);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:10px 16px}
+h1{font-size:19px}
+h1 small{display:block;opacity:.85;font-weight:400;font-size:12px}
+.stats{display:flex;gap:8px}
+.stat{background:rgba(255,255,255,.14);border-radius:8px;padding:4px 14px;min-width:100px}
+.stat span{font-size:11px;text-transform:uppercase;opacity:.85}
+.stat b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:14px;padding:14px}
+.panel{min-height:0;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar input[type=search]{flex:1;min-width:160px;padding:8px 12px;border:1px solid var(--line);border-radius:8px}
+.bar select{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.bar label{display:flex;align-items:center;gap:6px}
+
+#grid{overflow-y:auto;flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px;align-content:start;padding:2px}
+.product{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px;background:#fff;border-radius:12px;font-weight:400;text-align:center}
+.product:hover{border-color:var(--orange);filter:none;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.product.in{border:2px solid var(--red);padding:9px 7px}
+.product img{width:100%;height:92px;object-fit:contain}
+.product span{font-size:13px;line-height:1.3;min-height:34px}
+.product b{color:var(--red);font-size:15px}
+.badge{position:absolute;top:6px;right:6px;background:var(--red);color:#fff;border-radius:20px;min-width:24px;padding:2px 7px;font-style:normal;font-weight:700}
+
+#side{overflow-y:auto}
+#side>.card{flex:none}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:6px 4px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:11px;color:var(--muted);text-transform:uppercase}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.x{border:0;background:none;color:var(--muted);padding:0 6px;font-size:18px}
+.total,.cash{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.total{margin-top:10px;padding-top:8px;border-top:2px dashed #9ca3af}
+.total b{font-size:26px;color:var(--red)}
+.cash b{font-size:28px;font-variant-numeric:tabular-nums}
+.notes{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.note{padding:8px 14px;border-radius:5px;font-weight:700;color:var(--ink);border:2px solid rgba(0,0,0,.18);outline:1px dashed rgba(255,255,255,.8);outline-offset:-5px}
+.field{margin-bottom:8px}
+.field label{display:block;font-weight:600;margin-bottom:3px}
+.field input{width:100%;padding:8px 12px;font-size:24px;text-align:right;border:2px solid var(--line);border-radius:10px;outline:none}
+.field input:focus{border-color:var(--orange)}
+#pad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+#pad button{font-size:18px;padding:7px}
+#check{width:100%;padding:12px;font-size:16px}
+#result{margin-top:10px;padding:12px;border-radius:10px}
+#result.ok{background:var(--ok-bg);color:var(--ok)}
+#result.bad{background:var(--bad-bg);color:var(--bad)}
+#result h3{font-size:17px}
+#result p{color:var(--ink);margin-top:3px}
+#result .notes{margin-bottom:0}
+.dots{display:flex;gap:5px;margin-bottom:6px}
+.dot{width:22px;height:22px;border-radius:50%;background:var(--line);color:#fff;font-size:13px;display:grid;place-items:center}
+.dot.ok{background:var(--ok)}
+.dot.bad{background:var(--bad)}
+.muted{color:var(--muted);font-size:13px}
+
+dialog{margin:auto;width:min(720px,94vw);max-height:86vh;border:0;border-radius:14px;padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog input:not([type=file]){width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:6px}
+dialog img{width:44px;height:44px;object-fit:contain;display:block;cursor:pointer}
+#addForm{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+#addForm input{flex:1;min-width:140px;width:auto}
+
+@media(max-width:900px){
+  body{height:auto;display:block}
+  main{grid-template-columns:minmax(0,1fr)}
+  #side{order:-1;overflow:visible}
+  #grid{overflow:visible}
+}
 </style>
 </head>
 <body>
 <header>
-  <div class="wrap">
-    <h1>Luyện Tính Tiền Thối<small>Mô phỏng quầy thu ngân cửa hàng tiện lợi</small></h1>
-    <nav>
-      <button data-tab="practice" class="active">Luyện tập</button>
-      <button data-tab="products">Sản phẩm</button>
-      <button data-tab="history">Lịch sử</button>
-    </nav>
+  <h1>Luyện Tính Tiền Thối<small>Mô phỏng quầy thu ngân cửa hàng tiện lợi</small></h1>
+  <div class="stats">
+    <div class="stat"><span>Tỉ lệ đúng</span><b id="sRate">–</b></div>
+    <div class="stat"><span>Đúng / 10 đơn gần nhất</span><b id="sRight">0/0</b></div>
+    <div class="stat"><span>Thời gian đơn này</span><b id="sTime">0.0s</b></div>
   </div>
 </header>
 
-<main class="wrap">
-  <section id="practice">
-    <div class="stats">
-      <div class="stat"><span>Đơn đã làm</span><b id="sDone">0</b></div>
-      <div class="stat"><span>Tỉ lệ đúng</span><b id="sRate">–</b></div>
-      <div class="stat"><span>Đúng liên tiếp</span><b id="sStreak">0</b></div>
-      <div class="stat"><span>Thời gian đơn này</span><b id="sTime">0.0s</b></div>
+<main>
+  <section class="panel">
+    <div class="card bar">
+      <button id="random" class="primary">🎲 Random đơn hàng</button>
+      <select id="level" aria-label="Cấp độ">
+        <option value="easy">Dễ (1–2 món)</option>
+        <option value="medium" selected>Vừa (2–4 món)</option>
+        <option value="hard">Khó (4–7 món)</option>
+      </select>
+      <input type="search" id="search" placeholder="Tìm sản phẩm..." aria-label="Tìm sản phẩm">
+      <button id="manage">Sửa sản phẩm</button>
     </div>
-    <div class="toolbar">
-      <label>Cấp độ
-        <select id="level">
-          <option value="easy">Dễ (1–2 món)</option>
-          <option value="medium" selected>Vừa (2–4 món)</option>
-          <option value="hard">Khó (4–7 món, khách đưa kèm tiền lẻ)</option>
-        </select>
-      </label>
-      <label><input type="checkbox" id="selfTotal"> Tự cộng tổng tiền</label>
-      <span class="hint" style="margin:0">Phím Enter: kiểm tra / qua đơn mới</span>
-    </div>
-    <div class="grid">
-      <div class="card">
-        <h2 id="orderTitle">Đơn hàng</h2>
-        <table>
-          <thead><tr><th>Sản phẩm</th><th class="num">SL</th><th class="num">Đơn giá</th><th class="num">Thành tiền</th></tr></thead>
-          <tbody id="orderBody"></tbody>
-        </table>
-        <div class="total"><span>TỔNG CỘNG</span><b id="total"></b></div>
-      </div>
-      <div class="card">
-        <h2>Thanh toán tiền mặt</h2>
-        <div class="cash"><span>Khách đưa</span><b id="paid"></b></div>
-        <div class="notes" id="paidNotes"></div>
-        <div class="field" id="totalField"><label for="inTotal">Tổng tiền</label><input id="inTotal" inputmode="numeric" autocomplete="off"></div>
-        <div class="field"><label for="inChange">Tiền thối lại</label><input id="inChange" inputmode="numeric" autocomplete="off" placeholder="0"></div>
-        <div class="pad" id="pad"></div>
-        <div class="actions">
-          <button id="skip">Đơn khác</button>
-          <button id="check" class="primary">Kiểm tra</button>
-        </div>
-        <div id="result" class="result hidden" aria-live="polite"></div>
-      </div>
-    </div>
+    <div id="grid"></div>
   </section>
 
-  <section id="products" class="hidden">
+  <aside class="panel" id="side">
     <div class="card">
-      <h2>Danh sách sản phẩm</h2>
-      <form class="row" id="addForm">
-        <input id="newName" placeholder="Tên sản phẩm" required>
-        <input id="newPrice" type="number" min="500" step="500" placeholder="Giá (đồng)" required>
-        <button class="primary">Thêm món</button>
-        <button type="button" id="reset">Khôi phục mặc định</button>
-      </form>
-      <div class="scroll">
-        <table>
-          <thead><tr><th>Tên sản phẩm</th><th style="width:28%">Giá (đồng)</th><th style="width:1%"></th></tr></thead>
-          <tbody id="productBody"></tbody>
-        </table>
-      </div>
-      <p class="hint">Giá mặc định chỉ là giá tham khảo, bạn sửa lại theo giá thật ở cửa hàng. Thay đổi được lưu trên trình duyệt này.</p>
+      <div class="head"><h2 id="orderTitle">Hóa đơn</h2><button id="clear">Xóa bill</button></div>
+      <table>
+        <thead><tr><th>Sản phẩm</th><th class="num">SL</th><th class="num">Đơn giá</th><th class="num">T.Tiền</th><th></th></tr></thead>
+        <tbody id="orderBody"></tbody>
+      </table>
+      <div class="total"><span>TỔNG CỘNG</span><b id="total"></b></div>
     </div>
-  </section>
-
-  <section id="history" class="hidden">
     <div class="card">
-      <h2>100 đơn gần nhất</h2>
-      <div class="row"><button id="clearHistory">Xóa lịch sử</button></div>
-      <div class="scroll">
-        <table>
-          <thead><tr><th>Lúc</th><th class="num">Tổng</th><th class="num">Khách đưa</th><th class="num">Thối đúng</th><th class="num">Bạn nhập</th><th class="num">Thời gian</th><th>Kết quả</th></tr></thead>
-          <tbody id="historyBody"></tbody>
-        </table>
-      </div>
+      <div class="cash"><span>Khách đưa</span><b id="paid"></b></div>
+      <div class="notes" id="paidNotes"></div>
+      <div class="field"><label for="inChange">Tiền thối lại</label><input id="inChange" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+      <button id="check" class="primary">Kiểm tra (Enter)</button>
+      <div id="result" class="hidden" aria-live="polite"></div>
+      <div id="pad"></div>
     </div>
-  </section>
+    <div class="card">
+      <div class="head"><h2>10 lần gần nhất</h2><button id="clearHistory">Xóa lịch sử</button></div>
+      <div class="dots" id="dots"></div>
+      <table>
+        <thead><tr><th>Lúc</th><th class="num">Tổng</th><th class="num">Thối đúng</th><th class="num">Bạn nhập</th><th class="num">Giây</th></tr></thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </div>
+  </aside>
 </main>
+
+<dialog id="editor">
+  <div class="head"><h2>Sửa sản phẩm</h2><button id="closeEditor">Đóng</button></div>
+  <p class="muted">Bấm vào hình để thay bằng ảnh thật của bạn. Giá mặc định chỉ để tham khảo.</p>
+  <form id="addForm">
+    <input id="newName" placeholder="Tên sản phẩm" required>
+    <input id="newPrice" type="number" min="500" step="500" placeholder="Giá (đồng)" required>
+    <button class="primary">Thêm món</button>
+    <button type="button" id="reset">Khôi phục mặc định</button>
+  </form>
+  <table>
+    <thead><tr><th>Hình</th><th>Tên sản phẩm</th><th style="width:130px">Giá (đồng)</th><th></th></tr></thead>
+    <tbody id="productBody"></tbody>
+  </table>
+  <input type="file" id="photo" accept="image/*" class="hidden">
+</dialog>
 
 <script>
 const DEFAULTS = [
@@ -171,26 +173,64 @@ const DEFAULTS = [
   ["Khẩu trang y tế",4000],["Bàn chải đánh răng",27000]
 ].map(([name,price]) => ({name,price}));
 
+// Hình minh họa tự vẽ (SVG), chọn theo từ khóa trong tên món: [từ khóa, kiểu hình, màu]
+const ART = [
+  ["nước suối","bottle","#38bdf8"],["coca","can","#dc2626"],["pepsi","bottle","#1d4ed8"],["sting","bottle","#e11d48"],
+  ["red bull","can","#eab308"],["trà xanh","bottle","#22c55e"],["ô long","bottle","#b45309"],["c2","bottle","#84cc16"],
+  ["sữa tươi","box","#3b82f6"],["sữa chua","box","#ec4899"],["cà phê","cup","#92400e"],["trà sữa","cup","#d6a36b"],
+  ["đá xay","cup","#6b3f2a"],["mì ly trộn","noodle","#f97316"],["bánh mì","bread","#d97706"],["mì","noodle","#dc2626"],["xúc xích","sausage","#c2410c"],
+  ["bánh bao","bun","#fde9c8"],["cơm nắm","onigiri","#f8fafc"],["sandwich","sandwich","#f2c879"],["cá viên","skewer","#f59e0b"],
+  ["oishi","bag","#f97316"],["snack","bag","#facc15"],["chocopie","cake","#7c2d12"],
+  ["cao su","gum","#16a34a"],["kẹo","candy","#f472b6"],["kem","icecream","#f9a8d4"],["khăn giấy","tissue","#60a5fa"],
+  ["khẩu trang","mask","#7dd3fc"],["bàn chải","brush","#14b8a6"]
+];
+const SHAPES = {
+  bottle:c=>`<rect x="41" y="6" width="18" height="10" rx="2" fill="#374151"/><path d="M43 16h14v8q11 7 11 19v45q0 6-6 6H38q-6 0-6-6V43q0-12 11-19z" fill="${c}" opacity=".85"/><rect x="32" y="48" width="36" height="22" fill="#fff"/><circle cx="50" cy="59" r="7" fill="${c}"/>`,
+  can:c=>`<rect x="31" y="14" width="38" height="76" rx="9" fill="${c}"/><rect x="34" y="10" width="32" height="7" rx="3" fill="#cbd5e1"/><path d="M31 56q19-20 38-8v14q-19-12-38 8z" fill="#fff"/><rect x="36" y="22" width="5" height="62" rx="2" fill="#fff" opacity=".3"/>`,
+  box:c=>`<path d="M30 28l10-16h22l8 16z" fill="#e5e7eb"/><rect x="30" y="28" width="40" height="64" rx="3" fill="${c}"/><ellipse cx="50" cy="56" rx="15" ry="17" fill="#fff"/><path d="M50 46q10 13 0 20-10-7 0-20z" fill="${c}"/>`,
+  cup:c=>`<path d="M56 4l8 3-8 32-6-2z" fill="#ef4444"/><rect x="24" y="24" width="52" height="8" rx="3" fill="#cbd5e1"/><path d="M28 32h44l-6 62H34z" fill="${c}"/><path d="M29 44h42l-2 22H31z" fill="#fff" opacity=".85"/><circle cx="50" cy="55" r="6" fill="${c}"/>`,
+  noodle:c=>`<path d="M34 8q-7 8 0 16M50 5q-7 9 0 18M66 8q-7 8 0 16" stroke="#cbd5e1" stroke-width="3" fill="none"/><rect x="18" y="30" width="64" height="9" rx="4" fill="#e5e7eb"/><path d="M22 39h56l-9 53H31z" fill="${c}"/><path d="M25 54h50l-4 22H29z" fill="#fff"/><path d="M32 65q4-7 9 0t9 0 9 0 9 0" stroke="#eab308" stroke-width="4" fill="none"/>`,
+  sausage:c=>`<path d="M16 86l22-22" stroke="#d6a86b" stroke-width="6" stroke-linecap="round"/><path d="M38 64L74 28" stroke="${c}" stroke-width="28" stroke-linecap="round"/><path d="M44 48l12 12M54 38l12 12M64 28l12 12" stroke="#7c2d12" stroke-width="3"/>`,
+  bun:c=>`<path d="M12 72q0-48 38-48t38 48q0 14-38 14T12 72z" fill="${c}" stroke="#d6b27c" stroke-width="3"/><path d="M50 26q-4 12-16 17M50 26q0 12 0 18M50 26q4 12 16 17" stroke="#d6b27c" stroke-width="3" fill="none"/>`,
+  onigiri:c=>`<path d="M42 18q8-10 16 0l30 56q5 13-10 14H22Q7 87 12 74z" fill="${c}" stroke="#cbd5e1" stroke-width="3"/><rect x="35" y="60" width="30" height="28" fill="#14532d"/><circle cx="50" cy="45" r="7" fill="#f97316"/>`,
+  sandwich:c=>`<path d="M12 82L50 16l38 66z" fill="${c}" stroke="#b7791f" stroke-width="3" stroke-linejoin="round"/><path d="M24 72q8-8 14 0t14 0 14 0l10 0" stroke="#22c55e" stroke-width="6" fill="none"/><path d="M32 60h36" stroke="#ef4444" stroke-width="6"/><path d="M38 49h24" stroke="#fde047" stroke-width="6"/>`,
+  skewer:c=>`<path d="M50 6v90" stroke="#d6a86b" stroke-width="5" stroke-linecap="round"/><g fill="${c}" stroke="#b45309" stroke-width="3"><circle cx="50" cy="24" r="14"/><circle cx="50" cy="50" r="14"/><circle cx="50" cy="76" r="14"/></g>`,
+  bread:c=>`<path d="M22 80L78 24" stroke="${c}" stroke-width="25" stroke-linecap="round"/><path d="M30 64l8 8M44 50l8 8M58 36l8 8" stroke="#fde68a" stroke-width="4" stroke-linecap="round"/>`,
+  bag:c=>`<path d="M24 12l7 5 6-5 7 5 6-5 7 5 6-5 7 5 6-5-4 14q8 25 0 52l4 14-6-5-7 5-6-5-7 5-6-5-7 5-6-5-7 5 4-14q-8-27 0-52z" fill="${c}"/><ellipse cx="50" cy="52" rx="20" ry="15" fill="#fff"/><ellipse cx="50" cy="52" rx="11" ry="8" fill="#f59e0b"/>`,
+  cake:c=>`<ellipse cx="50" cy="66" rx="36" ry="16" fill="${c}"/><rect x="14" y="44" width="72" height="22" fill="${c}"/><rect x="14" y="52" width="72" height="8" fill="#fff"/><ellipse cx="50" cy="44" rx="36" ry="16" fill="#92400e"/>`,
+  candy:c=>`<path d="M30 50L8 32v36zM70 50l22-18v36z" fill="${c}" opacity=".7"/><circle cx="50" cy="50" r="24" fill="${c}"/><path d="M38 36q24 4 22 30" stroke="#fff" stroke-width="7" fill="none"/>`,
+  gum:c=>`<rect x="18" y="30" width="64" height="44" rx="7" fill="${c}"/><rect x="28" y="40" width="44" height="24" rx="12" fill="#fff"/><path d="M36 52h28" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`,
+  icecream:c=>`<path d="M30 46h40L50 96z" fill="#d69e55"/><circle cx="50" cy="36" r="23" fill="${c}"/><circle cx="50" cy="15" r="7" fill="#dc2626"/><path d="M36 58l22 14M64 58L42 72" stroke="#b7791f" stroke-width="2"/>`,
+  tissue:c=>`<rect x="16" y="32" width="68" height="46" rx="8" fill="${c}"/><path d="M36 34q4-24 14-12 12-12 14 12z" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><rect x="28" y="48" width="44" height="18" rx="9" fill="#fff"/>`,
+  mask:c=>`<path d="M24 38Q2 40 8 52t18 12M76 38q22 2 16 14T74 64" stroke="#94a3b8" stroke-width="3" fill="none"/><path d="M24 34q26-12 52 0v34q-26 18-52 0z" fill="${c}"/><path d="M28 44h44M28 54h44M30 64h40" stroke="#fff" stroke-width="3"/>`,
+  brush:c=>`<path d="M20 84L68 36" stroke="${c}" stroke-width="10" stroke-linecap="round"/><path d="M62 30l12 12M68 24l12 12M74 18l12 12" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>`,
+  other:c=>`<path d="M22 34h56l-6 56H28z" fill="${c}"/><path d="M36 38V26q0-14 14-14t14 14v12" stroke="#6b7280" stroke-width="5" fill="none"/>`
+};
+
+function picture(p){
+  if (p.img) return p.img;
+  const name = p.name.toLowerCase();
+  const [,shape,color] = ART.find(a => name.includes(a[0])) || [,"other","#f26522"];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${SHAPES[shape](color)}</svg>`;
+  return "data:image/svg+xml," + encodeURIComponent(svg);
+}
+
 const DENOMS = [500000,200000,100000,50000,20000,10000,5000,2000,1000,500];
 const COLORS = {500000:"#a7e3e8",200000:"#f3b49b",100000:"#b5dc9c",50000:"#f4b8cc",20000:"#a9c7ee",
   10000:"#e8d08a",5000:"#c5cbe9",2000:"#cfd3d8",1000:"#d9d2b8",500:"#f6cfd6"};
-const LEVELS = {
-  easy:{items:[1,2],qty:1},
-  medium:{items:[2,4],qty:2},
-  hard:{items:[4,7],qty:3}
-};
+const LEVELS = {easy:{items:[1,2],qty:1}, medium:{items:[2,4],qty:2}, hard:{items:[4,7],qty:3}};
 
 const $ = id => document.getElementById(id);
 const fmt = n => n.toLocaleString("vi-VN") + "đ";
 const rand = (a,b) => a + Math.floor(Math.random()*(b-a+1));
 const pick = a => a[rand(0,a.length-1)];
 const load = (k,d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-const save = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const save = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
 
 let products = load("tt_products", DEFAULTS.map(p => ({...p})));
-let history = load("tt_history", []);
-let stats = load("tt_stats", {done:0,right:0,streak:0});
-let order, answered, startTime, timer, activeInput;
+let records = load("tt_history", []).slice(0,10);
+let orderNo = load("tt_stats", {done:0}).done;
+let lines = [], order = null, answered = false, startTime = 0, timer;
 
 function el(tag, text, cls){
   const e = document.createElement(tag);
@@ -223,221 +263,258 @@ function customerPays(total, level){
   if (total > 100000) steps = [10000,50000,100000,200000,500000];
   let paid = pick([...new Set(steps.map(up))]);
   if (level !== "easy" && total < 450000 && Math.random() < .12) paid = 500000;
-  // Cấp khó: khách đưa kèm tiền lẻ để được thối chẵn (vd: đơn 67.000 đưa 102.000)
-  if (level === "hard" && Math.random() < .5) paid += total % pick([5000,10000]);
+  // Khách hay đưa kèm tiền lẻ 1k, 2k, 5k, 10k (vd: đơn 46.000 đưa 51.000 để được thối 5.000)
+  if (Math.random() < {easy:.25, medium:.6, hard:.75}[level]) {
+    // phần lẻ của đơn được lặp lại để hay gặp trường hợp thối chẵn hơn
+    const odd = [total % 5000, total % 10000];
+    paid += pick([...odd, ...odd, 1000, 2000, 5000, 10000].filter(x => x > 0));
+  }
   return paid;
 }
 
-function newOrder(){
-  if (!products.length) {
-    order = null;
-    $("orderBody").replaceChildren();
-    $("total").textContent = $("paid").textContent = "";
-    $("paidNotes").replaceChildren();
-    showMessage("bad", "Chưa có sản phẩm", "Vào mục Sản phẩm để thêm món.");
-    clearInterval(timer);
-    return;
-  }
-  const level = $("level").value, cfg = LEVELS[level];
+function randomOrder(){
+  const cfg = LEVELS[$("level").value];
   const pool = [...products];
   const n = Math.min(pool.length, rand(...cfg.items));
-  const lines = [];
+  lines = [];
   for (let i=0;i<n;i++){
     const p = pool.splice(rand(0,pool.length-1),1)[0];
-    lines.push({...p, qty:rand(1,cfg.qty)});
+    lines.push({p, qty:rand(1,cfg.qty)});
   }
-  const total = lines.reduce((s,l) => s + l.price*l.qty, 0);
-  order = {lines, total, paid:customerPays(total, level)};
-  order.change = order.paid - total;
+  startOrder();
+}
+
+// Tính lại đơn từ các dòng trên bill, tạo tiền khách đưa và bắt đầu tính giờ
+function startOrder(){
+  const total = lines.reduce((s,l) => s + l.p.price*l.qty, 0);
+  order = lines.length ? {total, paid:customerPays(total, $("level").value)} : null;
+  if (order) order.change = order.paid - total;
   answered = false;
 
-  $("orderTitle").textContent = "Đơn hàng #" + String(stats.done+1).padStart(4,"0");
-  $("orderBody").replaceChildren(...lines.map(l => {
-    const tr = el("tr");
-    tr.append(el("td",l.name), el("td",l.qty,"num"), el("td",fmt(l.price),"num"),
-      el("td", $("selfTotal").checked ? "?" : fmt(l.price*l.qty), "num"));
-    return tr;
-  }));
-  $("total").textContent = $("selfTotal").checked ? "?" : fmt(total);
-  $("paid").textContent = fmt(order.paid);
-  renderNotes($("paidNotes"), breakdown(order.paid));
-  $("totalField").classList.toggle("hidden", !$("selfTotal").checked);
-  $("inTotal").value = $("inChange").value = "";
-  $("result").className = "result hidden";
-  $("check").textContent = "Kiểm tra";
-  activeInput = $("selfTotal").checked ? $("inTotal") : $("inChange");
-  activeInput.focus();
+  $("inChange").value = "";
+  $("result").className = "hidden";
+  $("pad").classList.remove("hidden");
+  $("check").textContent = "Kiểm tra (Enter)";
+  $("paid").textContent = order ? fmt(order.paid) : "–";
+  renderNotes($("paidNotes"), order ? breakdown(order.paid) : []);
+  renderBill();
+  renderGrid();
 
-  startTime = performance.now();
   clearInterval(timer);
+  $("sTime").textContent = "0.0s";
+  if (!order) return;
+  startTime = performance.now();
   timer = setInterval(() => $("sTime").textContent = elapsed().toFixed(1)+"s", 100);
+  $("inChange").focus({preventScroll:true});
+}
+
+function renderBill(){
+  $("orderTitle").textContent = "Hóa đơn #" + String(orderNo + (answered?0:1)).padStart(4,"0");
+  const rows = lines.map((l,i) => {
+    const tr = el("tr"), x = el("button","×","x"), td = el("td");
+    x.title = "Bỏ món này";
+    x.onclick = () => { lines.splice(i,1); startOrder(); };
+    td.append(x);
+    tr.append(el("td",l.p.name), el("td",l.qty,"num"), el("td",fmt(l.p.price),"num"),
+      el("td", fmt(l.p.price*l.qty), "num"), td);
+    return tr;
+  });
+  if (!rows.length) {
+    const tr = el("tr"), td = el("td", "Bấm “Random đơn hàng” hoặc chọn món bên trái.", "muted");
+    td.colSpan = 5; tr.append(td); rows.push(tr);
+  }
+  $("orderBody").replaceChildren(...rows);
+  $("total").textContent = order ? fmt(order.total) : "0đ";
+}
+
+function renderGrid(){
+  const q = $("search").value.trim().toLowerCase();
+  $("grid").replaceChildren(...products.filter(p => p.name.toLowerCase().includes(q)).map(p => {
+    const qty = lines.find(l => l.p === p)?.qty;
+    const card = el("button", undefined, "product" + (qty ? " in" : ""));
+    const img = el("img");
+    img.src = picture(p); img.alt = "";
+    card.append(img, el("span",p.name), el("b",fmt(p.price)));
+    if (qty) card.append(el("i", "×"+qty, "badge"));
+    card.onclick = () => {
+      const line = lines.find(l => l.p === p);
+      if (line) line.qty++; else lines.push({p, qty:1});
+      const top = $("grid").scrollTop;
+      startOrder();
+      $("grid").scrollTop = top;
+    };
+    return card;
+  }));
 }
 
 const elapsed = () => (performance.now()-startTime)/1000;
 const value = input => Number(input.value.replace(/\D/g,""));
 
-function showMessage(type, title, ...content){
-  const r = $("result");
-  r.className = "result " + type;
-  r.replaceChildren(el("h3",title), ...content.map(c => typeof c === "string" ? el("p",c) : c));
-}
-
 function check(){
+  if (answered) return randomOrder();
   if (!order) return;
-  if (answered) return newOrder();
-  const self = $("selfTotal").checked;
-  const empty = [self && $("inTotal"), $("inChange")].find(i => i && !i.value);
-  if (empty) { activeInput = empty; empty.focus(); return; }
+  if (!$("inChange").value) return $("inChange").focus();
 
   const time = elapsed();
   clearInterval(timer);
   answered = true;
+  orderNo++;
   const got = value($("inChange"));
-  const changeOk = got === order.change;
-  const totalOk = !self || value($("inTotal")) === order.total;
-  const ok = changeOk && totalOk;
+  const ok = got === order.change;
 
-  stats.done++;
-  if (ok) { stats.right++; stats.streak++; } else stats.streak = 0;
-  save("tt_stats", stats);
-  history.unshift({at:Date.now(), total:order.total, paid:order.paid, change:order.change, got, time, ok});
-  history = history.slice(0,100);
-  save("tt_history", history);
-  renderStats();
+  records.unshift({at:Date.now(), total:order.total, change:order.change, got, time, ok});
+  records = records.slice(0,10);
+  save("tt_history", records);
+  save("tt_stats", {done:orderNo});
+  renderHistory();
+  renderBill();
 
-  if (self) {
-    $("total").textContent = fmt(order.total);
-    [...$("orderBody").rows].forEach((tr,i) => tr.cells[3].textContent = fmt(order.lines[i].price*order.lines[i].qty));
-  }
   const info = [`${fmt(order.paid)} − ${fmt(order.total)} = ${fmt(order.change)}`];
-  if (!totalOk) info.push(`Tổng tiền đúng là ${fmt(order.total)}, bạn nhập ${fmt(value($("inTotal")))}.`);
-  if (!changeOk) info.push(`Bạn nhập thối ${fmt(got)}, lệch ${fmt(Math.abs(got-order.change))} (${got>order.change?"thối dư":"thối thiếu"}).`);
+  if (!ok) info.push(`Bạn nhập thối ${fmt(got)}, ${got>order.change?"dư":"thiếu"} ${fmt(Math.abs(got-order.change))}.`);
+  info.push("Gợi ý các tờ cần thối:");
   const notes = el("div",undefined,"notes");
   renderNotes(notes, breakdown(order.change));
-  info.push("Gợi ý các tờ cần thối:", notes);
-  showMessage(ok?"ok":"bad", ok ? `Chính xác! (${time.toFixed(1)}s)` : "Chưa đúng", ...info);
-  $("check").textContent = "Đơn tiếp theo";
-  $("check").focus();
+  $("pad").classList.add("hidden");
+  const r = $("result");
+  r.className = ok ? "ok" : "bad";
+  r.replaceChildren(el("h3", ok ? `Chính xác! (${time.toFixed(1)}s)` : "Chưa đúng"), ...info.map(t => el("p",t)), notes);
+  $("check").textContent = "Đơn tiếp theo (Enter)";
+  $("check").focus({preventScroll:true});
+  r.scrollIntoView({block:"nearest"});
 }
 
-function renderStats(){
-  $("sDone").textContent = stats.done;
-  $("sRate").textContent = stats.done ? Math.round(stats.right/stats.done*100)+"%" : "–";
-  $("sStreak").textContent = stats.streak;
+function renderHistory(){
+  const right = records.filter(h => h.ok).length;
+  $("sRate").textContent = records.length ? Math.round(right/records.length*100)+"%" : "–";
+  $("sRight").textContent = right + "/" + records.length;
+  // chấm tròn: cũ bên trái, mới bên phải
+  const old = [...records].reverse();
+  $("dots").replaceChildren(...Array.from({length:10}, (_,i) => {
+    const h = old[i];
+    return el("span", h ? (h.ok?"✓":"✗") : "", "dot" + (h ? (h.ok?" ok":" bad") : ""));
+  }));
+  $("historyBody").replaceChildren(...records.map(h => {
+    const tr = el("tr");
+    tr.append(el("td", new Date(h.at).toLocaleTimeString("vi-VN")));
+    [fmt(h.total), fmt(h.change), fmt(h.got), h.time.toFixed(1)].forEach(t => tr.append(el("td",t,"num")));
+    tr.style.color = h.ok ? "var(--ok)" : "var(--bad)";
+    return tr;
+  }));
 }
 
 function setValue(input, digits){
-  digits = digits.replace(/\D/g,"").replace(/^0+/,"").slice(0,9);
+  digits = digits.replace(/\D/g,"").replace(/^0+(?=\d)/,"").slice(0,9);
   // ô trống khác với đáp án 0
   input.value = digits ? Number(digits).toLocaleString("vi-VN") : "";
 }
 
-["inTotal","inChange"].forEach(id => {
-  $(id).addEventListener("input", e => setValue(e.target, e.target.value));
-  $(id).addEventListener("focus", e => activeInput = e.target);
-});
+$("inChange").addEventListener("input", e => setValue(e.target, e.target.value));
 
-["1","2","3","4","5","6","7","8","9","000","0","⌫"].forEach(k => {
+["1","2","3","⌫","4","5","6","000","7","8","9","0"].forEach(k => {
   const b = el("button",k);
-  b.type = "button";
   b.onclick = () => {
     if (answered || !order) return;
-    const cur = activeInput.value.replace(/\D/g,"");
-    setValue(activeInput, k === "⌫" ? cur.slice(0,-1) : cur + k);
-    activeInput.focus();
+    const input = $("inChange"), cur = input.value.replace(/\D/g,"");
+    setValue(input, k === "⌫" ? cur.slice(0,-1) : cur + k);
+    input.focus({preventScroll:true});
   };
   $("pad").append(b);
 });
 
 document.addEventListener("keydown", e => {
-  if (e.key !== "Enter" || e.repeat || $("practice").classList.contains("hidden")) return;
-  if (e.target.matches("select")) return;
+  // nút bấm và hộp chọn tự xử lý phím Enter của chúng
+  if (e.key !== "Enter" || e.repeat || $("editor").open || e.target.matches("button,select")) return;
   e.preventDefault();
-  if (!answered && e.target === $("inTotal")) return $("inChange").focus();
   check();
 });
 
 $("check").onclick = check;
-$("skip").onclick = newOrder;
-$("level").onchange = () => { save("tt_level", $("level").value); newOrder(); };
-$("selfTotal").onchange = () => { save("tt_self", $("selfTotal").checked); newOrder(); };
+$("random").onclick = randomOrder;
+$("clear").onclick = () => { lines = []; startOrder(); };
+$("search").oninput = renderGrid;
+$("level").onchange = () => { save("tt_level", $("level").value); randomOrder(); };
+$("clearHistory").onclick = () => {
+  if (!confirm("Xóa lịch sử 10 lần gần nhất?")) return;
+  records = []; save("tt_history", records); renderHistory();
+};
 
-function renderProducts(){
+/* ---------- Sửa sản phẩm ---------- */
+const validPrice = n => n >= 500 && n % 500 === 0;
+let photoTarget;
+
+function saveProducts(){
+  if (!save("tt_products", products)) alert("Trình duyệt không lưu được (có thể ảnh quá nhiều). Thay đổi sẽ mất khi tải lại trang.");
+}
+
+function renderEditor(){
   $("productBody").replaceChildren(...products.map((p,i) => {
     const tr = el("tr");
-    const name = el("input"), price = el("input"), del = el("button","Xóa");
+    const img = el("img"), name = el("input"), price = el("input"), del = el("button","Xóa");
+    img.src = picture(p); img.alt = "Đổi ảnh"; img.title = "Bấm để đổi ảnh";
+    img.onclick = () => { photoTarget = p; $("photo").click(); };
     name.value = p.name;
     price.type = "number"; price.min = 500; price.step = 500; price.value = p.price;
     name.onchange = () => {
-      if (name.value.trim()) { p.name = name.value.trim(); save("tt_products",products); }
-      else name.value = p.name;
+      if (!name.value.trim()) return name.value = p.name;
+      p.name = name.value.trim(); saveProducts(); img.src = picture(p);
     };
     price.onchange = () => {
-      if (validPrice(+price.value)) { p.price = +price.value; save("tt_products",products); }
+      if (validPrice(+price.value)) { p.price = +price.value; saveProducts(); }
       else { alert("Giá phải là bội số của 500đ."); price.value = p.price; }
     };
     del.onclick = () => {
       if (!confirm(`Xóa "${p.name}"?`)) return;
-      products.splice(i,1); save("tt_products",products); renderProducts();
+      products.splice(i,1); saveProducts(); renderEditor();
     };
-    for (const node of [name,price,del]) { const td = el("td"); td.append(node); tr.append(td); }
+    for (const node of [img,name,price,del]) { const td = el("td"); td.append(node); tr.append(td); }
     return tr;
   }));
 }
-const validPrice = n => n >= 500 && n % 500 === 0;
 
+// thu nhỏ ảnh trước khi lưu để không đầy bộ nhớ trình duyệt
+$("photo").onchange = () => {
+  const file = $("photo").files[0];
+  $("photo").value = "";
+  if (!file) return;
+  const url = URL.createObjectURL(file), img = new Image();
+  img.onload = () => {
+    const scale = Math.min(1, 240 / Math.max(img.width, img.height));
+    const c = el("canvas");
+    c.width = img.width*scale; c.height = img.height*scale;
+    const g = c.getContext("2d");
+    g.fillStyle = "#fff"; g.fillRect(0,0,c.width,c.height);
+    g.drawImage(img,0,0,c.width,c.height);
+    URL.revokeObjectURL(url);
+    photoTarget.img = c.toDataURL("image/jpeg", .82);
+    saveProducts(); renderEditor();
+  };
+  img.onerror = () => alert("Không đọc được ảnh này.");
+  img.src = url;
+};
+
+$("manage").onclick = () => { renderEditor(); $("editor").showModal(); };
+$("closeEditor").onclick = () => $("editor").close();
+// đóng bảng sửa thì tạo đơn mới theo danh sách mới
+$("editor").addEventListener("close", randomOrder);
 $("addForm").onsubmit = e => {
   e.preventDefault();
   const name = $("newName").value.trim(), price = +$("newPrice").value;
   if (!name || !validPrice(price)) return alert("Nhập tên và giá là bội số của 500đ.");
   products.unshift({name,price});
-  save("tt_products",products);
+  saveProducts();
   e.target.reset();
-  renderProducts();
+  renderEditor();
 };
 $("reset").onclick = () => {
-  if (!confirm("Khôi phục danh sách mặc định? Các món bạn đã thêm/sửa sẽ mất.")) return;
+  if (!confirm("Khôi phục danh sách mặc định? Món đã thêm, giá và ảnh đã sửa sẽ mất.")) return;
   products = DEFAULTS.map(p => ({...p}));
-  save("tt_products",products);
-  renderProducts();
+  saveProducts();
+  renderEditor();
 };
-
-function renderHistory(){
-  $("historyBody").replaceChildren(...history.map(h => {
-    const tr = el("tr");
-    tr.append(el("td", new Date(h.at).toLocaleString("vi-VN")));
-    [fmt(h.total), fmt(h.paid), fmt(h.change), fmt(h.got), h.time.toFixed(1)+"s"]
-      .forEach(t => tr.append(el("td",t,"num")));
-    const res = el("td", h.ok ? "Đúng" : "Sai");
-    res.style.color = h.ok ? "var(--ok)" : "var(--bad)";
-    tr.append(res);
-    return tr;
-  }));
-}
-$("clearHistory").onclick = () => {
-  if (!confirm("Xóa toàn bộ lịch sử và thống kê?")) return;
-  history = []; stats = {done:0,right:0,streak:0};
-  save("tt_history",history); save("tt_stats",stats);
-  renderHistory(); renderStats();
-};
-
-let productsChanged = "";
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
-  const tab = b.dataset.tab;
-  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("active", x===b));
-  ["practice","products","history"].forEach(id => $(id).classList.toggle("hidden", id!==tab));
-  if (tab === "products") { productsChanged = JSON.stringify(products); renderProducts(); }
-  if (tab === "history") renderHistory();
-  // đổi danh sách món thì tạo đơn mới
-  if (tab === "practice" && productsChanged && productsChanged !== JSON.stringify(products)) {
-    productsChanged = ""; newOrder();
-  }
-});
 
 $("level").value = load("tt_level","medium");
-$("selfTotal").checked = load("tt_self",false);
-renderStats();
-newOrder();
+renderHistory();
+randomOrder();
 </script>
 </body>
 </html>
