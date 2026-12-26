@@ -107,10 +107,12 @@ dialog img{width:44px;height:44px;object-fit:contain;display:block;cursor:pointe
     <div class="card bar">
       <button id="random" class="primary">🎲 Random đơn hàng</button>
       <select id="level" aria-label="Cấp độ">
-        <option value="easy">Dễ (1–2 món)</option>
-        <option value="medium" selected>Vừa (2–4 món)</option>
-        <option value="hard">Khó (4–7 món)</option>
+        <option value="easy">Dễ – tiền chẵn</option>
+        <option value="medium" selected>Vừa – trộn chẵn lẻ</option>
+        <option value="hard">Khó – tiền lẻ 500đ</option>
       </select>
+      <label title="Trả lời xong tự qua đơn mới"><input type="checkbox" id="auto"> ⚡ Luyện liên tục</label>
+      <label><input type="checkbox" id="sound" checked> 🔊 Âm thanh</label>
       <input type="search" id="search" placeholder="Tìm sản phẩm..." aria-label="Tìm sản phẩm">
       <button id="manage">Sửa sản phẩm</button>
     </div>
@@ -230,7 +232,7 @@ const save = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); return
 let products = load("tt_products", DEFAULTS.map(p => ({...p})));
 let records = load("tt_history", []).slice(0,10);
 let orderNo = load("tt_stats", {done:0}).done;
-let lines = [], order = null, answered = false, startTime = 0, timer;
+let lines = [], order = null, answered = false, startTime = 0, timer, nextTimer, streak = 0;
 
 function el(tag, text, cls){
   const e = document.createElement(tag);
@@ -264,7 +266,7 @@ function customerPays(total, level){
   let paid = pick([...new Set(steps.map(up))]);
   if (level !== "easy" && total < 450000 && Math.random() < .12) paid = 500000;
   // Khách hay đưa kèm tiền lẻ 1k, 2k, 5k, 10k (vd: đơn 46.000 đưa 51.000 để được thối 5.000)
-  if (Math.random() < {easy:.25, medium:.6, hard:.75}[level]) {
+  if (Math.random() < {easy:0, medium:.6, hard:.8}[level]) {
     // phần lẻ của đơn được lặp lại để hay gặp trường hợp thối chẵn hơn
     const odd = [total % 5000, total % 10000];
     paid += pick([...odd, ...odd, 1000, 2000, 5000, 10000].filter(x => x > 0));
@@ -272,20 +274,29 @@ function customerPays(total, level){
   return paid;
 }
 
-function randomOrder(){
-  const cfg = LEVELS[$("level").value];
+function randomLines(cfg){
   const pool = [...products];
   const n = Math.min(pool.length, rand(...cfg.items));
-  lines = [];
-  for (let i=0;i<n;i++){
-    const p = pool.splice(rand(0,pool.length-1),1)[0];
-    lines.push({p, qty:rand(1,cfg.qty)});
+  return Array.from({length:n}, () => ({p:pool.splice(rand(0,pool.length-1),1)[0], qty:rand(1,cfg.qty)}));
+}
+
+// Dễ: tổng chẵn nghìn. Khó: tổng lẻ 500đ. Vừa: sao cũng được.
+const fitsLevel = {easy:t => t % 1000 === 0, medium:() => true, hard:t => t % 1000 === 500};
+
+function randomOrder(){
+  const level = $("level").value;
+  // thử lại đến khi đúng kiểu; danh sách không có giá phù hợp thì lấy đơn cuối
+  for (let i=0;i<300;i++){
+    lines = randomLines(LEVELS[level]);
+    if (fitsLevel[level](lines.reduce((s,l) => s + l.p.price*l.qty, 0))) break;
   }
   startOrder();
+  $("side").scrollTop = 0;
 }
 
 // Tính lại đơn từ các dòng trên bill, tạo tiền khách đưa và bắt đầu tính giờ
 function startOrder(){
+  clearTimeout(nextTimer);
   const total = lines.reduce((s,l) => s + l.p.price*l.qty, 0);
   order = lines.length ? {total, paid:customerPays(total, $("level").value)} : null;
   if (order) order.change = order.paid - total;
@@ -361,6 +372,8 @@ function check(){
   orderNo++;
   const got = value($("inChange"));
   const ok = got === order.change;
+  streak = ok ? streak+1 : 0;
+  playSound(ok);
 
   records.unshift({at:Date.now(), total:order.total, change:order.change, got, time, ok});
   records = records.slice(0,10);
@@ -377,10 +390,39 @@ function check(){
   $("pad").classList.add("hidden");
   const r = $("result");
   r.className = ok ? "ok" : "bad";
-  r.replaceChildren(el("h3", ok ? `Chính xác! (${time.toFixed(1)}s)` : "Chưa đúng"), ...info.map(t => el("p",t)), notes);
+  r.replaceChildren(el("h3", ok ? `Chính xác! (${time.toFixed(1)}s)` + (streak>1 ? ` 🔥 ${streak} liên tiếp` : "") : "Chưa đúng"), ...info.map(t => el("p",t)), notes);
   $("check").textContent = "Đơn tiếp theo (Enter)";
   $("check").focus({preventScroll:true});
   r.scrollIntoView({block:"nearest"});
+  // luyện liên tục: sai thì dừng lâu hơn để kịp xem đáp án
+  if ($("auto").checked) {
+    $("check").textContent = "Đang qua đơn mới… (Enter để qua ngay)";
+    nextTimer = setTimeout(randomOrder, ok ? 1200 : 4000);
+  }
+}
+
+// Âm thanh tự tạo bằng trình duyệt, không cần file nhạc
+let audio;
+function playSound(ok){
+  if (!$("sound").checked) return;
+  try {
+    audio ??= new AudioContext();
+    audio.resume();
+    // đúng: "ting ting" đi lên (mỗi 5 đơn liên tiếp thì dài hơn); sai: hai nốt trầm
+    const notes = !ok ? [220,165] : streak % 5 === 0 ? [523,659,784,1047,784,1047,1319] : [659,880,1319];
+    const gap = ok ? .08 : .18;
+    notes.forEach((freq,i) => {
+      const osc = audio.createOscillator(), vol = audio.createGain();
+      const t = audio.currentTime + i*gap;
+      osc.type = ok ? "triangle" : "sawtooth";
+      osc.frequency.value = freq;
+      vol.gain.setValueAtTime(ok ? .22 : .12, t);
+      vol.gain.exponentialRampToValueAtTime(.001, t + gap*2.2);
+      osc.connect(vol).connect(audio.destination);
+      osc.start(t);
+      osc.stop(t + gap*2.2);
+    });
+  } catch {}
 }
 
 function renderHistory(){
@@ -492,7 +534,7 @@ $("photo").onchange = () => {
   img.src = url;
 };
 
-$("manage").onclick = () => { renderEditor(); $("editor").showModal(); };
+$("manage").onclick = () => { clearTimeout(nextTimer); renderEditor(); $("editor").showModal(); };
 $("closeEditor").onclick = () => $("editor").close();
 // đóng bảng sửa thì tạo đơn mới theo danh sách mới
 $("editor").addEventListener("close", randomOrder);
@@ -513,6 +555,15 @@ $("reset").onclick = () => {
 };
 
 $("level").value = load("tt_level","medium");
+$("auto").checked = load("tt_auto",false);
+$("sound").checked = load("tt_sound",true);
+$("auto").onchange = () => {
+  save("tt_auto", $("auto").checked);
+  clearTimeout(nextTimer);
+  if (answered) randomOrder();
+  else $("inChange").focus();
+};
+$("sound").onchange = () => { save("tt_sound", $("sound").checked); $("inChange").focus(); };
 renderHistory();
 randomOrder();
 </script>
