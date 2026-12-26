@@ -26,7 +26,10 @@ h1 small{display:block;opacity:.85;font-weight:400;font-size:12px}
 .stat span{font-size:11px;text-transform:uppercase;opacity:.85}
 .stat b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
 
-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:14px;padding:14px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 14px var(--side,460px);padding:14px}
+#split{cursor:col-resize;display:flex;justify-content:center;align-items:center;touch-action:none}
+#split::before{content:"";width:4px;height:56px;border-radius:4px;background:#cbd5e1}
+#split:hover::before,#split:focus-visible::before,#split.drag::before{background:var(--red);height:100%}
 .panel{min-height:0;display:flex;flex-direction:column;gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
 h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
@@ -35,6 +38,11 @@ h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute
 .bar select{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff}
 .bar label{display:flex;align-items:center;gap:6px}
 
+#cats{display:flex;gap:6px;flex-wrap:wrap}
+#cats button{border-radius:20px;padding:5px 14px}
+#cats button.active{background:var(--red);border-color:var(--red);color:#fff}
+.credit{font-size:11px;color:var(--muted)}
+.credit a{color:inherit}
 #grid{overflow-y:auto;flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px;align-content:start;padding:2px}
 .product{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px;background:#fff;border-radius:12px;font-weight:400;text-align:center}
 .product:hover{border-color:var(--orange);filter:none;box-shadow:0 4px 12px rgba(0,0,0,.08)}
@@ -67,13 +75,18 @@ th{font-size:11px;color:var(--muted);text-transform:uppercase}
 .field input:focus{border-color:var(--orange)}
 #pad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
 #pad button{font-size:18px;padding:7px}
+.cash{align-items:center!important}
+.cash{flex-wrap:wrap}
+#side .cash .notes{order:3;flex:1 0 100%;margin:4px 0 0}
+.cash{margin-bottom:8px}
 .modes{display:flex;gap:6px;margin-bottom:8px}
 .modes button{flex:1;padding:6px}
 .modes button.active{border-color:var(--red);color:var(--red);background:var(--bad-bg)}
 #tray{min-height:52px;margin:4px 0 8px;padding:6px;border:2px dashed var(--line);border-radius:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-#tray .note{padding:6px 12px}
-#drawer{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px;padding:8px;background:#374151;border-radius:10px}
-#drawer .note{padding:6px 2px;font-size:13px}
+#tray .note{min-height:40px;padding:6px 14px;font-size:15px}
+#drawer{flex:none;container-type:inline-size;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:10px;background:#374151;border-radius:12px}
+#drawer .note{min-height:78px;padding:4px 0;font-size:clamp(14px,3.4cqw,22px)}
+#drawer.off{opacity:.45}
 #drawer .note:active{transform:scale(.94)}
 .picked{display:flex;justify-content:space-between;align-items:baseline}
 .picked b{font-size:22px;font-variant-numeric:tabular-nums}
@@ -99,7 +112,10 @@ dialog img{width:44px;height:44px;object-fit:contain;display:block;cursor:pointe
 
 @media(max-width:900px){
   body{height:auto;display:block}
-  main{grid-template-columns:minmax(0,1fr)}
+  main{grid-template-columns:minmax(0,1fr);gap:14px}
+  #split{display:none}
+  #drawerBox #drawer{margin-bottom:8px}
+  #drawer .note{min-height:64px}
   #side{order:-1;overflow:visible}
   #grid{overflow:visible}
 }
@@ -129,8 +145,11 @@ dialog img{width:44px;height:44px;object-fit:contain;display:block;cursor:pointe
       <input type="search" id="search" placeholder="Tìm sản phẩm..." aria-label="Tìm sản phẩm">
       <button id="manage">Sửa sản phẩm</button>
     </div>
+    <div id="cats"></div>
     <div id="grid"></div>
   </section>
+
+  <div id="split" role="separator" aria-orientation="vertical" aria-label="Kéo để chỉnh độ rộng" title="Kéo để chỉnh độ rộng, bấm đúp để về mặc định" tabindex="0"></div>
 
   <aside class="panel" id="side">
     <div class="card">
@@ -142,8 +161,7 @@ dialog img{width:44px;height:44px;object-fit:contain;display:block;cursor:pointe
       <div class="total"><span>TỔNG CỘNG</span><b id="total"></b></div>
     </div>
     <div class="card">
-      <div class="cash"><span>Khách đưa</span><b id="paid"></b></div>
-      <div class="notes" id="paidNotes"></div>
+      <div class="cash"><span>Khách đưa</span><div class="notes" id="paidNotes"></div><b id="paid"></b></div>
       <div class="modes">
         <button id="modeDrawer">💵 Chọn tờ trong két</button>
         <button id="modeType">⌨️ Gõ số</button>
@@ -186,16 +204,9 @@ dialog img{width:44px;height:44px;object-fit:contain;display:block;cursor:pointe
 </dialog>
 
 <script>
-const DEFAULTS = [
-  ["Nước suối Aquafina 500ml",7000],["Coca-Cola lon",11000],["Pepsi chai 390ml",10000],["Sting dâu",12000],
-  ["Red Bull",15000],["Trà xanh Không Độ",12000],["Trà ô long Tea+",13000],["C2 chanh",9000],
-  ["Sữa tươi Vinamilk 180ml",9500],["Cà phê sữa đá",18000],["Trà sữa ly lớn",25000],["Đá xay socola",29000],
-  ["Mì ly Modern",12500],["Mì ly trộn trứng",25000],["Xúc xích nướng",15000],["Bánh bao trứng muối",22000],
-  ["Cơm nắm cá ngừ",17000],["Sandwich gà",24000],["Cá viên chiên",20000],["Bánh mì que",10000],
-  ["Snack Oishi",6500],["Snack Lay's",14000],["Bánh Chocopie (2 cái)",11500],["Kẹo Alpenliebe",8500],
-  ["Kẹo cao su Doublemint",5500],["Kem Merino",16000],["Sữa chua uống",8000],["Khăn giấy",3500],
-  ["Khẩu trang y tế",4000],["Bàn chải đánh răng",27000]
-].map(([name,price]) => ({name,price}));
+// [tên, giá, nhóm, link ảnh]
+const CATALOG = [["Nước suối Aquafina 500ml", 7000, "", ""], ["Coca-Cola lon", 11000, "", ""], ["Pepsi chai 390ml", 10000, "", ""], ["Sting dâu", 12000, "", ""], ["Red Bull", 15000, "", ""], ["Trà xanh Không Độ", 12000, "", ""], ["Trà ô long Tea+", 13000, "", ""], ["C2 chanh", 9000, "", ""], ["Sữa tươi Vinamilk 180ml", 9500, "", ""], ["Cà phê sữa đá", 18000, "", ""], ["Trà sữa ly lớn", 25000, "", ""], ["Đá xay socola", 29000, "", ""], ["Mì ly Modern", 12500, "", ""], ["Mì ly trộn trứng", 25000, "", ""], ["Xúc xích nướng", 15000, "", ""], ["Bánh bao trứng muối", 22000, "", ""], ["Cơm nắm cá ngừ", 17000, "", ""], ["Sandwich gà", 24000, "", ""], ["Cá viên chiên", 20000, "", ""], ["Bánh mì que", 10000, "", ""], ["Snack Oishi", 6500, "", ""], ["Snack Lay's", 14000, "", ""], ["Bánh Chocopie (2 cái)", 11500, "", ""], ["Kẹo Alpenliebe", 8500, "", ""], ["Kẹo cao su Doublemint", 5500, "", ""], ["Kem Merino", 16000, "", ""], ["Sữa chua uống", 8000, "", ""], ["Khăn giấy", 3500, "", ""], ["Khẩu trang y tế", 4000, "", ""], ["Bàn chải đánh răng", 27000, "", ""]];
+const DEFAULTS = CATALOG.map(([name,price,cat,img]) => ({name,price,cat,img}));
 
 // Hình minh họa tự vẽ (SVG), chọn theo từ khóa trong tên món: [từ khóa, kiểu hình, màu]
 const ART = [
@@ -231,8 +242,13 @@ const SHAPES = {
   other:c=>`<path d="M22 34h56l-6 56H28z" fill="${c}"/><path d="M36 38V26q0-14 14-14t14 14v12" stroke="#6b7280" stroke-width="5" fill="none"/>`
 };
 
-function picture(p){
-  if (p.img) return p.img;
+// thiếu ảnh hoặc ảnh lỗi thì dùng hình vẽ
+function setPicture(img, p){
+  img.onerror = () => { img.onerror = null; img.src = drawing(p); };
+  img.src = p.img || drawing(p);
+}
+
+function drawing(p){
   const name = p.name.toLowerCase();
   const [,shape,color] = ART.find(a => name.includes(a[0])) || [,"other","#f26522"];
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${SHAPES[shape](color)}</svg>`;
@@ -251,7 +267,18 @@ const pick = a => a[rand(0,a.length-1)];
 const load = (k,d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const save = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
 
-let products = load("tt_products", DEFAULTS.map(p => ({...p})));
+let products = load("tt_products", null);
+if (!products) products = DEFAULTS.map(p => ({...p}));
+else if (load("tt_version",1) < 3) {
+  // danh sách đã lưu từ bản cũ: gắn ảnh, nhóm và bổ sung món mới, giữ nguyên giá đã sửa
+  for (const d of DEFAULTS) {
+    const old = products.find(p => p.name === d.name);
+    if (old) { old.cat ||= d.cat; old.img ||= d.img; } else products.push({...d});
+  }
+  save("tt_products", products);
+}
+if (CATALOG.length > 30) save("tt_version", 3);
+let category = "Tất cả";
 let records = load("tt_history", []).slice(0,10);
 let orderNo = load("tt_stats", {done:0}).done;
 let lines = [], order = null, answered = false, startTime = 0, timer, nextTimer, streak = 0;
@@ -373,7 +400,8 @@ function applyMode(){
   $("modeType").classList.toggle("active", !drawer);
   $("typeBox").classList.toggle("hidden", drawer);
   $("drawerBox").classList.toggle("hidden", !drawer);
-  $("drawer").classList.toggle("hidden", answered);
+  $("drawer").classList.toggle("hidden", !drawer);
+  $("drawer").classList.toggle("off", answered);
   $("pad").classList.toggle("hidden", drawer || answered);
   renderTray();
 }
@@ -407,11 +435,22 @@ function renderBill(){
 
 function renderGrid(){
   const q = $("search").value.trim().toLowerCase();
-  $("grid").replaceChildren(...products.filter(p => p.name.toLowerCase().includes(q)).map(p => {
+  const cats = ["Tất cả", ...new Set(products.map(p => p.cat || "Khác"))];
+  if (!cats.includes(category)) category = "Tất cả";
+  $("cats").classList.toggle("hidden", cats.length < 3);
+  $("cats").replaceChildren(...cats.map(c => {
+    const b = el("button", c, c === category ? "active" : "");
+    b.onclick = () => { category = c; renderGrid(); $("grid").scrollTop = 0; focusAnswer(); };
+    return b;
+  }));
+  // đang gõ tìm thì tìm trong tất cả các nhóm
+  const shown = products.filter(p => q ? p.name.toLowerCase().includes(q) : category === "Tất cả" || (p.cat || "Khác") === category);
+  $("grid").replaceChildren(...shown.map(p => {
     const qty = lines.find(l => l.p === p)?.qty;
     const card = el("button", undefined, "product" + (qty ? " in" : ""));
     const img = el("img");
-    img.src = picture(p); img.alt = "";
+    img.loading = "lazy"; img.alt = "";
+    setPicture(img, p);
     card.append(img, el("span",p.name), el("b",fmt(p.price)));
     if (qty) card.append(el("i", "×"+qty, "badge"));
     card.onclick = () => {
@@ -527,6 +566,14 @@ $("inChange").addEventListener("input", e => setValue(e.target, e.target.value))
   picked.push(d);
   renderTray();
 })));
+// màn hình rộng: két nằm dưới danh sách sản phẩm cho tờ tiền to; điện thoại: nằm ngay dưới khay
+const wide = matchMedia("(min-width:901px)");
+function placeDrawer(){
+  if (wide.matches) $("grid").after($("drawer"));
+  else $("tray").after($("drawer"));
+}
+wide.addEventListener("change", placeDrawer);
+placeDrawer();
 $("modeDrawer").onclick = () => setMode("drawer");
 $("modeType").onclick = () => setMode("type");
 
@@ -559,6 +606,35 @@ $("clearHistory").onclick = () => {
   records = []; save("tt_history", records); renderHistory();
 };
 
+/* ---------- Kéo chỉnh độ rộng hai cột ---------- */
+function setSide(width){
+  // mỗi cột giữ tối thiểu một khoảng để không bị vỡ giao diện
+  const w = Math.round(Math.max(360, Math.min(width, innerWidth - 360)));
+  document.querySelector("main").style.setProperty("--side", w + "px");
+  return w;
+}
+const sideWidth = () => $("side").getBoundingClientRect().width;
+$("split").onpointerdown = e => {
+  e.preventDefault();
+  const x = e.clientX, start = sideWidth();
+  const move = ev => setSide(start + x - ev.clientX);
+  const stop = () => {
+    $("split").classList.remove("drag");
+    $("split").removeEventListener("pointermove", move);
+    save("tt_side", Math.round(sideWidth()));
+  };
+  $("split").setPointerCapture(e.pointerId);
+  $("split").classList.add("drag");
+  $("split").addEventListener("pointermove", move);
+  $("split").addEventListener("lostpointercapture", stop, {once:true});
+};
+$("split").ondblclick = () => save("tt_side", setSide(460));
+$("split").onkeydown = e => {
+  const step = {ArrowLeft:30, ArrowRight:-30}[e.key];
+  if (step) { e.preventDefault(); save("tt_side", setSide(sideWidth() + step)); }
+};
+setSide(load("tt_side",460));
+
 /* ---------- Sửa sản phẩm ---------- */
 const validPrice = n => n >= 500 && n % 500 === 0;
 let photoTarget;
@@ -571,13 +647,13 @@ function renderEditor(){
   $("productBody").replaceChildren(...products.map((p,i) => {
     const tr = el("tr");
     const img = el("img"), name = el("input"), price = el("input"), del = el("button","Xóa");
-    img.src = picture(p); img.alt = "Đổi ảnh"; img.title = "Bấm để đổi ảnh";
+    setPicture(img, p); img.alt = "Đổi ảnh"; img.title = "Bấm để đổi ảnh";
     img.onclick = () => { photoTarget = p; $("photo").click(); };
     name.value = p.name;
     price.type = "number"; price.min = 500; price.step = 500; price.value = p.price;
     name.onchange = () => {
       if (!name.value.trim()) return name.value = p.name;
-      p.name = name.value.trim(); saveProducts(); img.src = picture(p);
+      p.name = name.value.trim(); saveProducts(); setPicture(img, p);
     };
     price.onchange = () => {
       if (validPrice(+price.value)) { p.price = +price.value; saveProducts(); }
